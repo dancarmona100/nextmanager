@@ -949,7 +949,7 @@ x.direction='rtl';x.textAlign='center';x.fillStyle='#fff';let fit=(t,s,y,w=800,m
 fit(se[a.id],132,560);fit(a.name+' · עונת '+U4(h.year),44,630,400)
 let up=M1(a).up,big=h.titles[0]||(up?'עולים ליגה!':'מקום '+h.place);x.fillStyle='#FAFF00';fit(big,120,800);x.fillStyle='#fff';if(h.titles.length>1)fit(h.titles.slice(1).join(' · '),46,866,400)
 let top=a.squad.slice().sort((p,q)=>q.goals-p.goals)[0],S=[[h.titles.length||up?'מקום':'ניצחונות',h.titles.length||up?h.place:a.stats[a.id][4]],['נקודות',h.points],['עונות',a.history.length],['תארים',a.history.flatMap(q=>q.titles).length]];S.forEach(([l,n],i)=>{let X=W-150-i*260;x.font=F(92);x.fillText(String(n),X,1010);x.font=F(36,400);x.fillText(l,X,1062)})
-if(top?.goals)fit('מלך השערים: '+top.n+', '+top.goals+' שערים',44,1160,600);x.fillStyle='#FAFF00';x.direction='ltr';fit('dancarmona100.github.io/nextmanager',38,1270,600)
+if(top?.goals)fit('מלך השערים: '+top.n+', '+top.goals+' שערים',44,1160,600);x.fillStyle='#FAFF00';x.direction='ltr';fit('next-manager.github.io',38,1270,600)
 let bl=await new Promise(q=>c.toBlob(q,'image/png')),f=new File([bl],'next-manager-'+h.year+'.png',{type:'image/png'})
 if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],text:'העונה שלי ב־NEXT MANAGER'});return}catch(e){if(e.name==='AbortError')return}
 let l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),3000)}
